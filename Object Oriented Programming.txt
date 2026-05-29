@@ -1,0 +1,462 @@
+Object Oriented Programming: paradigm which follows Bottom to top approach.
+
+Class: Template/blueprint: collection of attributes and methods.
+
+Object: instance os class: member of class
+
+Constructor: inisialize the objects and methods of class.
+
+Destructor: destroy the objects of class
+
+Encapsulations: wrapping of data.
+Access modifier: 
+public: accessible to anyone
+protected: only child class can inherit
+private: access within the class only
+
+Abstraction: hiding of unnecessory properties from user
+
+Polymorphism: more than one form
+overloading: compile time polymorphism
+overriding: run time polymorphism
+
+Inheritence: accessing the properties of parent class within the child class.
+
+C++ programming:
+
+Windows:
+DOS: c programming language
+DOS: disk operating system
+
+c++: oops, c(structured programming language)
+
+Function: In C++, a function is a named block of code that performs a specific task and can be called (executed) from other parts of the program, 
+with the option to accept arguments and return a value; 
+for example, the following defines a function called addNumbers that accepts two integers and returns their sum: int addNumbers(int a, int b) { return a + b; }. 
+
+userdefine function: 
+predefined function: main(), cout(), cin(), sqrt()
+
+C++:
+Structure:
+#include<iostream>
+using namespace std;
+what is std: std stands for "standard" and refers to the Standard Namespace, a container for all the elements (functions, classes, objects like cout, cin, vector, string, etc.) 
+defined in the C++ Standard Library, helping to prevent naming conflicts with your own code.
+cout: output or write the code
+cin: read the data or input from user
+
+iostream: library:
+what is livrary?
+A library in C++ is a collection of pre-written, reusable code (functions, classes, and objects) that can be incorporated into your programs. 
+It provides common functionality, data structures, and algorithms, allowing developers to avoid rewriting code for routine tasks. 
+
+what is iostream in c++?
+iostream (Input/Output Stream) is a fundamental header file in C++ that provides the core functionality for standard input and output operations. 
+It is part of the C++ Standard Library and uses stream objects and overloaded operators to handle data flow in a type-safe and extensible manner. 
+
+what is namespace in c++?
+A namespace in C++ is a declarative region that provides a separate scope to identifiers (such as variables, functions, and classes) to prevent naming conflicts in large projects.
+
+what is scop?
+In C++, scope defines the region of a program where an identifier (like a variable, function, or class name) is valid and can be accessed.
+
+int*** in c++: he syntax int*** in C++ declares a pointer to a pointer to a pointer to an integer. 
+               It is a type of multiple indirection used to manage memory addresses in complex data structures or to allow functions to modify pointers passed to them. 
+               Breakdown of the Type int***
+               To understand int***, you can read the declaration from right to left: 
+               int: The base type, an integer value.
+               *: A pointer to an int. A variable of type int* holds the memory address of an integer variable.
+               **: A pointer to a pointer to an int. A variable of type int** holds the memory address of an int* variable.
+               ***: A pointer to a pointer to a pointer to an int. A variable of type int*** holds the memory address of an int** variable. 
+
+
+mingw: MinGW stands for Minimalist GNU for Windows.
+GNU: GNU's Not Unix
+g++: c++ programming ke liye : g++ file name -o executable filename
+gcc: c programming ke liye: gcc filename -o executable filename
+
+Linux : Commands
+cd: change directory
+ls: list of all files and folders
+mkdir: make directory
+touch: create a new file
+cat : show the data present in file
+
+vim main.cpp
+press: i
+esc
+:wq : save & quit
+compile:
+g++ main.cpp -o mp
+./mp
+
+programming:
+#include<iostream>
+using namespace std;
+int additionData(int n, int a, int b){
+    return n + a + b;
+}
+int main()
+{
+    int n;
+    int a;
+    int b;
+    
+    cout<<"Enter any number : "<<endl;
+    cin>>n;
+    if(n>0){
+        cout<<"Number is +ve"<<endl;
+    }else if(n<0){
+        cout<<"Number is -ve"<<endl;
+    }else{
+        cout<<"Number is zero"<<endl;
+    }
+    cout<<"Enter value of a : "<<endl;
+    cin>>a;
+    cout<<"Enter value of b : "<<endl;
+    cin>>b;
+    cout<<"Before swapping value of :"<<a<<" "<<b<<endl;
+    a = a + b;
+    b = a - b;
+    a = a - b;
+    cout<<"After swapping value of :"<<a<<" "<<b<<endl;
+    int result = additionData(n,a,b);
+    cout<<"Addition :"<<result<<endl;
+    
+    return 0;
+}
+Output: 
+Enter any number : 
+5
+Number is +ve
+Enter value of a : 
+10
+Enter value of b : 
+20
+Before swapping value of :10 20
+After swapping value of :20 10
+Addition :35
+=== Code Execution Successful ===
+
+programm-2:
+
+#include<iostream>
+using namespace std;
+class point{
+    private:
+    int x=0;
+    int y=0;
+    public:
+    point(){ //constructor class name and constructor name is same
+        cout<<"This is constructor"<<endl;
+    }
+    int addition(int x, int y){ // method
+        int add = x + y;
+        cout<<"Addition of numbers are : "<<add<<endl;
+        return x + y;
+    }
+    
+};
+int main(){
+    point p1; // p1 is object
+    p1.addition(25,25); // method calling through object
+    
+}
+
+program-3:
+
+#include<iostream>
+using namespace std;
+class BankAccount{
+    private:
+    double balance;
+    
+    public:
+    BankAccount(int accountNumber, float balances){ //// parameter passed in constructor then that is called constructor overloading
+        balance = balances;
+        cout<<"Your account number is :"<<accountNumber<<endl;
+        cout<<"Your account balance is :"<<balance<<endl;
+    }
+};
+int main()
+{
+    BankAccount acc1(2345678, 65000.234);
+    return 0;
+}
+
+ programm-4 : 
+
+#include<iostream>
+#include<string>
+using namespace std;
+class person{
+    private:
+    int age;
+    string name;
+    string address;
+    public:
+     void input(){
+        cout<<"Enter age : "<<endl;
+        cin>>age;
+        cout<<"Enter name : "<<endl;
+        cin>>name;
+        cout<<"Enter address : "<<endl;
+        cin>>address;
+    }
+    void show(){
+        cout<<"Age is : " <<age<<endl;
+        cout<<"Nmae is : " <<name<<endl;
+        cout<<"Address is : " <<address<<endl;
+    }
+    };
+    int main()
+    {
+        person vraj,harshal,aaryan;
+        
+        vraj.input();
+        harshal.input();
+        aaryan.input();
+        
+        vraj.show();
+        harshal.show();
+        aaryan.show();
+        
+        return 0;
+    }
+
+Case study : c++
+
+Banking Management System: 
+SDLC: 
+Planning:
+
+File handling:
+<iostream>
+<vector>: In C++, "vector file handling" typically refers to the use of the std::vector container in conjunction with the file stream library (<fstream>) to read data from a file into a vector, 
+          or write the contents of a vector to a file. This allows you to dynamically manage data from permanent storage. 
+<fstream> Library: Provides classes for file input/output operations:
+<ofstream>: For writing to files (output file stream).
+<ifstream>: For reading from files (input file stream).
+<fstream>: For both reading from and writing to files. 
+
+<limits>: in c++ the functionally for accessing the limits of numeric types is provided by two primary headers: the modern c++ header <limits> and the c compatibility header <climits> (which is the c header <limits.h> adapted for c++).
+
+<fstream>: it is header files in c++ is essential for performing file handaling operations, 
+           allowing you to create, read from, and write to files on your systerm's disk.
+
+Pointer:A pointer in C++ is a variable that stores the memory address of another variable. 
+       They allow for direct memory manipulation, dynamic memory allocation, and efficient data handling, such as passing large objects to functions by reference. 
+
+------------------------------------------------------------OOPS-------------------------------------------------------------------------------------
+
+
+stack: Is a simaple last-in, first-out data structure.
+Heap : the heap is more flexible than stack. 
+
+OOPS:
+class: collection of attributes and methods: template / Blueprint : user defined data structure.
+
+objects: specific instance of class.
+
+Methods:
+C++: Bjarne strotsroup
+Java : 1995
+Attributes / properties : instance of class
+Methods: behaviours
+
+constructor: used to instansiate the object of class
+
+Inheritance:
+parents : ===> child
+
+Access Modifier:
+Public: accesscible to anywhere
+protected:
+private:
+
+Encapsulation: wrapping of data
+private
+Abstraction : hiding of unnecessary properties from user
+Polymerphism: more than one form
+overloading: compile time polymorphism
+overriding : run time polymorphism
+
+static
+constant
+final
+
+Object Oreinted Programming:
+C++:
+Structure:
+#include<iostream>
+using namespace std;
+what is std: std stands for "standard" and refers to the Standard Namespace, a container for all the elements (functions, classes, objects like cout, cin, vector, string, etc.) 
+defined in the C++ Standard Library, helping to prevent naming conflicts with your own code.
+cout: output or write the code
+cin: read the data or input from user
+
+iostream: library:
+what is livrary?
+A library in C++ is a collection of pre-written, reusable code (functions, classes, and objects) that can be incorporated into your programs. 
+It provides common functionality, data structures, and algorithms, allowing developers to avoid rewriting code for routine tasks. 
+
+what is iostream in c++?
+iostream (Input/Output Stream) is a fundamental header file in C++ that provides the core functionality for standard input and output operations. 
+It is part of the C++ Standard Library and uses stream objects and overloaded operators to handle data flow in a type-safe and extensible manner. 
+
+what is namespace in c++?
+A namespace in C++ is a declarative region that provides a scope to identifiers (variables, functions, classes, etc.) to prevent naming conflicts. 
+It acts like a container or a logical grouping mechanism, especially useful in large projects where different libraries might use the same names for their components. 
+
+what is scop?
+In C++, scope defines the region of a program where an identifier (like a variable, function, or class name) is valid and can be accessed.
+
+mingw: MinGW stands for Minimalist GNU for Windows.
+GNU: GNU's Not Unix
+g++: c++ programming ke liye : g++ file name -o executable filename
+gcc: c programming ke liye: gcc filename -o executable filename
+
+Linux : Commands
+cd: change directory
+ls: list of all files and folders
+mkdir: make directory
+touch: create a new file
+cat : show the data present in file
+
+vim main.cpp
+press: i
+esc
+:wq : save & quit
+compile:
+g++ main.cpp -o mp
+./mp
+   
+---------------------------------------------Console project bank management system in c++:-----------------------------------------------------------------
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+class BankAccount {
+private:
+    int accountNo;
+    string name;
+    double balance;
+
+public:
+    void createAccount() {
+        cout << "\nEnter Account Number: ";
+        cin >> accountNo;
+        cin.ignore();
+
+        cout << "Enter Account Holder Name: ";
+        getline(cin, name);
+
+        cout << "Enter Initial Balance: ";
+        cin >> balance;
+
+        cout << "\nAccount Created Successfully!\n";
+    }
+
+    void showAccount() {
+        cout << "\nAccount Number : " << accountNo;
+        cout << "\nAccount Holder: " << name;
+        cout << "\nBalance       : " << balance << endl;
+    }
+
+    int getAccountNo() {
+        return accountNo;
+    }
+
+    void deposit() {
+        double amount;
+        cout << "Enter amount to deposit: ";
+        cin >> amount;
+        balance += amount;
+        cout << "Amount Deposited Successfully!\n";
+    }
+
+    void withdraw() {
+        double amount;
+        cout << "Enter amount to withdraw: ";
+        cin >> amount;
+
+        if (amount > balance) {
+            cout << "Insufficient Balance!\n";
+        } else {
+            balance -= amount;
+            cout << "Amount Withdrawn Successfully!\n";
+        }
+    }
+};
+
+int main() {
+    BankAccount acc[100];
+    int count = 0;
+    int choice, accNo;
+
+    do {
+        cout << "\n====== BANK MANAGEMENT SYSTEM ======\n";
+        cout << "1. Create New Account\n";
+        cout << "2. Deposit Money\n";
+        cout << "3. Withdraw Money\n";
+        cout << "4. Check Balance\n";
+        cout << "5. Display All Accounts\n";
+        cout << "6. Exit\n";
+        cout << "Enter your choice: ";
+        cin >> choice;
+
+        switch (choice) {
+        case 1:
+            acc[count].createAccount();
+            count++;
+            break;
+
+        case 2:
+            cout << "Enter Account Number: ";
+            cin >> accNo;
+            for (int i = 0; i < count; i++) {
+                if (acc[i].getAccountNo() == accNo) {
+                    acc[i].deposit();
+                }
+            }
+            break;
+
+        case 3:
+            cout << "Enter Account Number: ";
+            cin >> accNo;
+            for (int i = 0; i < count; i++) {
+                if (acc[i].getAccountNo() == accNo) {
+                    acc[i].withdraw();
+                }
+            }
+            break;
+
+        case 4:
+            cout << "Enter Account Number: ";
+            cin >> accNo;
+            for (int i = 0; i < count; i++) {
+                if (acc[i].getAccountNo() == accNo) {
+                    acc[i].showAccount();
+                }
+            }
+            break;
+
+        case 5:
+            for (int i = 0; i < count; i++) {
+                acc[i].showAccount();
+            }
+            break;
+
+        case 6:
+            cout << "Thank you for using Bank Management System!\n";
+            break;
+
+        default:
+            cout << "Invalid Choice!\n";
+        }
+    } while (choice != 6);
+
+    return 0;
+}
